@@ -9,13 +9,13 @@ Welcome to the IBM i RPG Modernization lab repository! This repository contains 
 ### 1. **Walkthrough Materials** (Root Directory)
 Step-by-step lab exercises for learning IBM i RPG modernization with Bob:
 
-- **[01-intro.md](01-intro.md)** - Introduction to Bob and lab overview
-- **[02-project-documentation.md](02-project-documentation.md)** - Using Bob to document existing code
-- **[03-database-modernization.md](03-database-modernization.md)** - Converting DDS to SQL DDL
-- **[04-rpg-code-modernization.md](04-rpg-code-modernization.md)** - Refactoring to free-format RPG
-- **[05-feature-implementation.md](05-feature-implementation.md)** - Adding new features with Bob
-- **[06-unit-test-generation.md](06-unit-test-generation.md)** - Generating unit tests
-- **[07-final-exercise.md](07-final-exercise.md)** - Comprehensive final exercise
+- **[01-intro.md](Walkthrough/01-intro.md)** - Introduction to Bob and lab overview
+- **[02-project-documentation.md](Walkthrough/02-project-documentation.md)** - Using Bob to document existing code
+- **[03-database-modernization.md](Walkthrough/03-database-modernization.md)** - Converting DDS to SQL DDL
+- **[04-rpg-code-modernization.md](Walkthrough/04-rpg-code-modernization.md)** - Refactoring to free-format RPG
+- **[05-feature-implementation.md](Walkthrough/05-feature-implementation.md)** - Adding new features with Bob
+- **[06-unit-test-generation.md](Walkthrough/06-unit-test-generation.md)** - Generating unit tests
+- **[07-final-exercise.md](Walkthrough/07-final-exercise.md)** - Comprehensive final exercise
 
 **Supporting Images:** `*.png` files provide visual guidance throughout the walkthrough.
 
@@ -337,5 +337,5 @@ After completing the walkthrough or demo, you should be able to:
 
 **Ready to modernize your IBM i applications with Bob? Choose your path and get started! 🚀**
 
-- 📚 **Learning?** Start with [01-intro.md](01-intro.md)
+- 📚 **Learning?** Start with [01-intro.md](Walkthrough/01-intro.md)
 - 🎬 **Presenting?** Go to [demo-project/country/](demo-project/country/)

@@ -9,13 +9,13 @@
 ### 1. **Materiales de guía paso a paso** (Directorio raíz)
 Ejercicios de laboratorio paso a paso para aprender la modernización de RPG de IBM i con Bob:
 
-- **[01-intro_es.md](01-intro_es.md)** - Introducción a Bob y descripción general del laboratorio
-- **[02-project-documentation_es.md](02-project-documentation_es.md)** - Uso de Bob para documentar código existente
-- **[03-database-modernization_es.md](03-database-modernization_es.md)** - Conversión de DDS a SQL DDL
-- **[04-rpg-code-modernization_es.md](04-rpg-code-modernization_es.md)** - Refactorización a RPG de formato libre
-- **[05-feature-implementation_es.md](05-feature-implementation_es.md)** - Añadir nuevas funciones con Bob
-- **[06-unit-test-generation_es.md](06-unit-test-generation_es.md)** - Generación de pruebas unitarias
-- **[07-final-exercise_es.md](07-final-exercise_es.md)** - Ejercicio final completo
+- **[01-intro_es.md](Walkthrough/01-intro_es.md)** - Introducción a Bob y descripción general del laboratorio
+- **[02-project-documentation_es.md](Walkthrough/02-project-documentation_es.md)** - Uso de Bob para documentar código existente
+- **[03-database-modernization_es.md](Walkthrough/03-database-modernization_es.md)** - Conversión de DDS a SQL DDL
+- **[04-rpg-code-modernization_es.md](Walkthrough/04-rpg-code-modernization_es.md)** - Refactorización a RPG de formato libre
+- **[05-feature-implementation_es.md](Walkthrough/05-feature-implementation_es.md)** - Añadir nuevas funciones con Bob
+- **[06-unit-test-generation_es.md](Walkthrough/06-unit-test-generation_es.md)** - Generación de pruebas unitarias
+- **[07-final-exercise_es.md](Walkthrough/07-final-exercise_es.md)** - Ejercicio final completo
 
 **Imágenes de soporte:** Los archivos `*.png` proporcionan una guía visual a lo largo del recorrido.
 
@@ -145,37 +145,37 @@ code .
 
 El recorrido te guiará a través de un viaje completo de modernización de IBM i:
 
-### Módulo 1: Introducción ([01-intro_es.md](01-intro_es.md))
+### Módulo 1: Introducción ([01-intro_es.md](Walkthrough/01-intro_es.md))
 - Comprensión de Bob y sus modos
 - Estructura del laboratorio y objetivos
 - Primeros pasos con Bob
 
-### Módulo 2: Documentación del proyecto ([02-project-documentation_es.md](02-project-documentation_es.md))
+### Módulo 2: Documentación del proyecto ([02-project-documentation_es.md](Walkthrough/02-project-documentation_es.md))
 - Análisis de aplicaciones RPG existentes
 - Generación de diagramas de arquitectura
 - Creación de documentación detallada
 
-### Módulo 3: Modernización de base de datos ([03-database-modernization_es.md](03-database-modernization_es.md))
+### Módulo 3: Modernización de base de datos ([03-database-modernization_es.md](Walkthrough/03-database-modernization_es.md))
 - Conversión de DDS a SQL DDL
 - Creación de vistas SQL desde archivos lógicos
 - Actualización de RPG para usar acceso SQL
 
-### Módulo 4: Modernización de código RPG ([04-rpg-code-modernization_es.md](04-rpg-code-modernization_es.md))
+### Módulo 4: Modernización de código RPG ([04-rpg-code-modernization_es.md](Walkthrough/04-rpg-code-modernization_es.md))
 - Conversión de formato fijo a formato libre
 - Mejora de nombres de variables
 - Conversión de subrutinas a subprocedimientos
 
-### Módulo 5: Implementación de funciones ([05-feature-implementation_es.md](05-feature-implementation_es.md))
+### Módulo 5: Implementación de funciones ([05-feature-implementation_es.md](Walkthrough/05-feature-implementation_es.md))
 - Añadir nuevas funciones con Bob
 - Sigue prácticas modernas de desarrollo
 - Integración de nuevas funciones
 
-### Módulo 6: Generación de pruebas unitarias ([06-unit-test-generation_es.md](06-unit-test-generation_es.md))
+### Módulo 6: Generación de pruebas unitarias ([06-unit-test-generation_es.md](Walkthrough/06-unit-test-generation_es.md))
 - Generación de casos de prueba exhaustivos
 - Pruebas del código modernizado
 - Garantía de calidad
 
-### Módulo 7: Ejercicio final ([07-final-exercise_es.md](07-final-exercise_es.md))
+### Módulo 7: Ejercicio final ([07-final-exercise_es.md](Walkthrough/07-final-exercise_es.md))
 - Proyecto práctico completo
 - Aplicación de todas las técnicas aprendidas
 - Escenario del mundo real
@@ -337,5 +337,5 @@ Después de completar la guía o la demostración, deberías ser capaz de:
 
 **¿Listo para modernizar tus aplicaciones IBM i con Bob? ¡Elige tu camino y comienza! 🚀**
 
-- 📚 **¿Estás aprendiendo?** Empieza con [01-intro_es.md](01-intro_es.md)
+- 📚 **¿Estás aprendiendo?** Empieza con [01-intro_es.md](Walkthrough/01-intro_es.md)
 - 🎬 **¿Vas a presentar?** Ve a [demo-project/country/](demo-project/country/)
