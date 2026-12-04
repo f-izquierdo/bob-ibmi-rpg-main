@@ -1,0 +1,37 @@
+     A*=====================================================================
+     A* Display File: COU301D
+     A* Description: Country selection display
+     A* Author: Demo Team
+     A* Date: 2024-01-15
+     A*=====================================================================
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      PRINT
+     A                                      INDARA
+     A                                      CA03(03 'Exit')
+     A                                      CA05(05 'Refresh')
+     A          R SFL01                     SFL
+     A            OPT01          1A  B  4  3
+     A            COID01         2A  O  4  7
+     A            COUNTR01      30A  O  4 11
+     A          R CTL01                     SFLCTL(SFL01)
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0014)
+     A  35                                  SFLDSP
+     A  36                                  SFLDSPCTL
+     A  37                                  SFLEND(*MORE)
+     A  35                                  SFLCLR
+     A                                  1  2'COU301'
+     A                                      COLOR(BLU)
+     A                                  1 28'Country Selection'
+     A                                      DSPATR(HI)
+     A                                  2  2'Option'
+     A                                      DSPATR(HI)
+     A                                  2  7'ID'
+     A                                      DSPATR(HI)
+     A                                  2 11'Country Name'
+     A                                      DSPATR(HI)
+     A          R FTR01
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                 23 12'F5=Refresh'
+     A                                      COLOR(BLU)

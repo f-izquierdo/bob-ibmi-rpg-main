@@ -1,0 +1,374 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>bob-ibmi-rpg — Repository Overview</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1f2328;
+    background: #ffffff;
+    padding: 32px 16px 48px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  /* ── Hero ── */
+  .hero {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 24px 28px 20px;
+    margin-bottom: 32px;
+  }
+  .hero h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .hero .sub { color: #57606a; font-size: 13px; margin-bottom: 14px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #57606a;
+    letter-spacing: .3px;
+  }
+  .badge.blue  { border-color: #3b82d4; color: #3b82d4; }
+  .badge.purp  { border-color: #7c5cd8; color: #7c5cd8; }
+  .badge.green { border-color: #1a7f37; color: #1a7f37; }
+
+  /* ── Section titles ── */
+  h2 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: #57606a;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 5px;
+    margin: 32px 0 14px;
+  }
+
+  /* ── Two-column layout ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 540px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── File tree ── */
+  .tree {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    padding: 14px 16px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre;
+  }
+  .tree .dir  { color: #3b82d4; font-weight: 600; }
+  .tree .file { color: #1f2328; }
+  .tree .dim  { color: #57606a; }
+
+  /* ── File cards ── */
+  .file-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .file-card .fc-head {
+    background: #f7f8fa;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .file-card .fc-name {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1f2328;
+  }
+  .file-card .fc-tag {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    background: #e5e7eb;
+    color: #57606a;
+  }
+  .file-card .fc-tag.legacy { background: #fff3cd; color: #856404; }
+  .file-card .fc-tag.modern { background: #d1e7dd; color: #0a3622; }
+  .file-card .fc-tag.dsp    { background: #cfe2ff; color: #084298; }
+  .file-card .fc-tag.dds    { background: #f8d7da; color: #58151c; }
+  .file-card .fc-tag.bnd    { background: #e2d9f3; color: #432874; }
+  .file-card .fc-desc {
+    padding: 8px 12px;
+    font-size: 12.5px;
+    color: #57606a;
+    line-height: 1.5;
+  }
+  pre.code-snippet {
+    margin: 0 12px 10px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-x: auto;
+    color: #1f2328;
+    white-space: pre;
+  }
+
+  /* ── Module table ── */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    color: #57606a;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    padding: 6px 10px;
+  }
+  td {
+    border: 1px solid #e5e7eb;
+    padding: 6px 10px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f7f8fa; }
+  td code {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 11px;
+    background: #e5e7eb;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  /* ── Comparison table ── */
+  .before { background: #fff8f0; }
+  .after  { background: #f0fff4; }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 48px;
+    padding-top: 14px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    font-size: 11px;
+    color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  
+  <div class="hero">
+    <h1>bob-ibmi-rpg</h1>
+    <p class="sub">IBM i RPG Modernization Lab — walkthrough materials &amp; presentation-ready demo project</p>
+    <div class="badge-row">
+      <span class="badge blue">RPGLE / SQLRPGLE</span>
+      <span class="badge blue">DDS → SQL DDL</span>
+      <span class="badge purp">Bob / Claude</span>
+      <span class="badge green">7 Walkthrough Modules</span>
+      <span class="badge green">Country Demo App</span>
+    </div>
+  </div>
+
+  
+  <h2>Repository Layout</h2>
+  <div class="tree"><span class="dir">bob-ibmi-rpg/</span>
+<span class="dim">├──</span> <span class="file">README.md</span>            <span class="dim"># Root overview &amp; quick-start</span>
+<span class="dim">├──</span> <span class="dir">Walkthrough/</span>
+<span class="dim">│   ├──</span> <span class="file">01-intro.md</span>
+<span class="dim">│   ├──</span> <span class="file">02-project-documentation.md</span>
+<span class="dim">│   ├──</span> <span class="file">03-database-modernization.md</span>
+<span class="dim">│   ├──</span> <span class="file">04-rpg-code-modernization.md</span>
+<span class="dim">│   ├──</span> <span class="file">05-feature-implementation.md</span>
+<span class="dim">│   ├──</span> <span class="file">06-unit-test-generation.md</span>
+<span class="dim">│   ├──</span> <span class="file">07-final-exercise.md</span>
+<span class="dim">│   └──</span> <span class="file">*.png</span>                 <span class="dim"># Screenshot guides</span>
+<span class="dim">└──</span> <span class="dir">demo-project/country/</span>
+<span class="dim">    ├──</span> <span class="file">README.md</span>
+<span class="dim">    ├──</span> <span class="dir">qddssrc/</span>              <span class="dim"># Legacy DDS definitions</span>
+<span class="dim">    │   ├──</span> <span class="file">COUNTRY.PF</span>        <span class="dim"># Physical file</span>
+<span class="dim">    │   └──</span> <span class="file">COUNTR1.LF</span>        <span class="dim"># Logical file (keyed by COUNTR)</span>
+<span class="dim">    ├──</span> <span class="dir">qrpglesrc/</span>            <span class="dim"># RPG source</span>
+<span class="dim">    │   ├──</span> <span class="file">COU300.RPGLE</span>      <span class="dim"># Legacy service pgm (CHAIN)</span>
+<span class="dim">    │   ├──</span> <span class="file">COU300.SQLRPGLE</span>   <span class="dim"># Modernized service pgm (SQL)</span>
+<span class="dim">    │   └──</span> <span class="file">COU301.RPGLE</span>      <span class="dim"># Interactive selection program</span>
+<span class="dim">    ├──</span> <span class="dir">qdspfsrc/</span>
+<span class="dim">    │   └──</span> <span class="file">COU301D.DSPF</span>      <span class="dim"># Subfile display screen</span>
+<span class="dim">    ├──</span> <span class="dir">qilesrvsrc/</span>
+<span class="dim">    │   └──</span> <span class="file">FCOUNTRY.BND</span>      <span class="dim"># Service program exports</span>
+<span class="dim">    └──</span> <span class="dir">docs/</span>
+<span class="dim">        ├──</span> <span class="file">DEMO_SCRIPT.md</span>
+<span class="dim">        ├──</span> <span class="file">SETUP_GUIDE.md</span>
+<span class="dim">        ├──</span> <span class="file">DEMO_5MIN_V2.md</span>
+<span class="dim">        └──</span> <span class="file">BOB_200_WALKTHROUGH.md</span></div>
+
+  
+  <h2>Walkthrough Modules (7)</h2>
+  <table>
+    <tr><th>#</th><th>File</th><th>Topic</th><th>What You Do</th></tr>
+    <tr><td>01</td><td><code>01-intro.md</code></td><td>Introduction</td><td>Understand Bob modes; lab structure</td></tr>
+    <tr><td>02</td><td><code>02-project-documentation.md</code></td><td>Project Documentation</td><td>Analyze legacy RPG; generate architecture docs</td></tr>
+    <tr><td>03</td><td><code>03-database-modernization.md</code></td><td>Database Modernization</td><td>Convert DDS → SQL DDL; update RPG to use SQL</td></tr>
+    <tr><td>04</td><td><code>04-rpg-code-modernization.md</code></td><td>RPG Code Modernization</td><td>Fixed-format → free-format; subroutines → subprocedures</td></tr>
+    <tr><td>05</td><td><code>05-feature-implementation.md</code></td><td>Feature Implementation</td><td>Add new functionality with Bob guidance</td></tr>
+    <tr><td>06</td><td><code>06-unit-test-generation.md</code></td><td>Unit Test Generation</td><td>Generate &amp; run test cases for modernized code</td></tr>
+    <tr><td>07</td><td><code>07-final-exercise.md</code></td><td>Final Exercise</td><td>Comprehensive real-world modernization scenario</td></tr>
+  </table>
+
+  
+  <h2>Database Files — qddssrc/</h2>
+  <div class="two-col">
+    <div class="file-card">
+      <div class="fc-head">
+        <span class="fc-name">COUNTRY.PF</span>
+        <span class="fc-tag dds">DDS Physical File</span>
+      </div>
+      <p class="fc-desc">Country reference table. Three fields keyed on <code>COID</code>.</p>
+      <pre class="code-snippet">R FCOUN                    TEXT('Country record')
+  COID           2A         COLHDG('CO' 'ID')
+  COUNTR        30A         COLHDG('COUNTRY' 'NAME')
+  COISO          3A         COLHDG('ISO')
+K COID</pre>
+    </div>
+    <div class="file-card">
+      <div class="fc-head">
+        <span class="fc-name">COUNTR1.LF</span>
+        <span class="fc-tag dds">DDS Logical File</span>
+      </div>
+      <p class="fc-desc">Logical view over COUNTRY.PF, ordered by country name (<code>COUNTR</code>).</p>
+      <pre class="code-snippet">R FCOUN                    PFILE(COUNTRY)
+K COUNTR</pre>
+    </div>
+  </div>
+
+  
+  <h2>Display File — qdspfsrc/</h2>
+  <div class="file-card">
+    <div class="fc-head">
+      <span class="fc-name">COU301D.DSPF</span>
+      <span class="fc-tag dsp">DDS Display File</span>
+    </div>
+    <p class="fc-desc">24×80 subfile screen. Records: <code>SFL01</code> (subfile), <code>CTL01</code> (controller — SFLPAG 14, SFLSIZ 9999), <code>FTR01</code> (footer). F3=Exit, F5=Refresh.</p>
+    <pre class="code-snippet">Columns: OPT01(1A)  COID01(2A)  COUNTR01(30A)
+Indicators: 35=SFLCLR/SFLDSP  36=SFLDSPCTL  37=SFLEND(*MORE)</pre>
+  </div>
+
+  
+  <h2>Service Program Binding — qilesrvsrc/</h2>
+  <div class="file-card">
+    <div class="fc-head">
+      <span class="fc-name">FCOUNTRY.BND</span>
+      <span class="fc-tag bnd">Binding Directory</span>
+    </div>
+    <p class="fc-desc">Exports three public procedures from <code>COU300</code>:</p>
+    <pre class="code-snippet">EXPORT SYMBOL(GetCountryName)
+EXPORT SYMBOL(GetCountryIso3)
+EXPORT SYMBOL(ExistCountry)</pre>
+  </div>
+
+  
+  <h2>RPG Source Files — qrpglesrc/</h2>
+
+  
+  <div class="file-card">
+    <div class="fc-head">
+      <span class="fc-name">COU301.RPGLE</span>
+      <span class="fc-tag modern">Free-format · Interactive</span>
+    </div>
+    <p class="fc-desc">Country selection program. Opens <code>COUNTR1</code> (logical file), populates subfile <code>SFL01</code>, handles F3/F5. Main loop delegates to three subprocedures:</p>
+    <pre class="code-snippet">// Main loop
+dow not exit;
+  lod01();   // load subfile from COUNTR1
+  dsp01();   // write FTR01, exfmt CTL01
+  if not exit;
+    key01(); // handle F5 refresh
+  endif;
+enddo;</pre>
+  </div>
+
+  
+  <h2>Service Program: Legacy vs Modern</h2>
+  <table>
+    <tr>
+      <th class="before">COU300.RPGLE (Legacy)</th>
+      <th class="after">COU300.SQLRPGLE (Modernized)</th>
+    </tr>
+    <tr>
+      <td class="before">H NOMAIN · fixed-format header</td>
+      <td class="after"><code>**free</code> · <code>ctl-opt nomain;</code></td>
+    </tr>
+    <tr>
+      <td class="before"><code>FCOUNTRY IF E K DISK</code> F-spec</td>
+      <td class="after">No file F-spec — data access via embedded SQL</td>
+    </tr>
+    <tr>
+      <td class="before"><code>chain K_COID COUNTRY;</code><br />Record-level access; manual open check</td>
+      <td class="after"><code>exec sql select COUNTR into :L_result from COUNTRY where COID = :P_COID fetch first 1 rows only;</code></td>
+    </tr>
+    <tr>
+      <td class="before">Global key var <code>K_COID</code> used as cache</td>
+      <td class="after">Local vars only; <code>sqlcode = 0</code> for error handling</td>
+    </tr>
+    <tr>
+      <td class="before">D-spec prototypes (column-sensitive)</td>
+      <td class="after">Free-format <code>dcl-pr</code> / <code>dcl-pi</code> / <code>dcl-proc</code></td>
+    </tr>
+    <tr>
+      <td class="before">Mixed <code>/free … /end-free</code> blocks</td>
+      <td class="after">Fully free-format throughout</td>
+    </tr>
+  </table>
+
+  
+  <h2>Exported Procedures (COU300)</h2>
+  <table>
+    <tr><th>Procedure</th><th>Signature</th><th>Returns</th><th>Description</th></tr>
+    <tr>
+      <td><code>GetCountryName</code></td>
+      <td><code>char(2) → char(30)</code></td>
+      <td>Country name or blanks</td>
+      <td>Looks up <code>COUNTR</code> by <code>COID</code></td>
+    </tr>
+    <tr>
+      <td><code>GetCountryIso3</code></td>
+      <td><code>char(2) → char(3)</code></td>
+      <td>ISO-3 code or blanks</td>
+      <td>Looks up <code>COISO</code> by <code>COID</code></td>
+    </tr>
+    <tr>
+      <td><code>ExistCountry</code></td>
+      <td><code>char(2) → ind</code></td>
+      <td><code>*on</code> / <code>*off</code></td>
+      <td>Returns true if <code>COID</code> row exists</td>
+    </tr>
+  </table>
+
+  
+  <h2>Modernization Journey</h2>
+  <table>
+    <tr><th>Step</th><th>From</th><th>To</th></tr>
+    <tr><td>Database</td><td>DDS Physical &amp; Logical files</td><td>SQL DDL table + view (future)</td></tr>
+    <tr><td>Format</td><td>Fixed-format / mixed <code>/free</code> blocks</td><td>Fully free-format (<code>**free</code>)</td></tr>
+    <tr><td>Data Access</td><td><code>CHAIN</code> record-level access</td><td>Embedded SQL <code>exec sql select</code></td></tr>
+    <tr><td>Code Units</td><td>Subroutines (global state)</td><td>Subprocedures with local vars</td></tr>
+    <tr><td>Docs</td><td>Minimal / cryptic names</td><td>Inline headers + meaningful names</td></tr>
+    <tr><td>Tests</td><td>None</td><td>Unit tests (Module 06)</td></tr>
+  </table>
+
+</div>
+
+<footer>Made with IBM Bob</footer>
+</body>
+</html>
