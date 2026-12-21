@@ -1,0 +1,12 @@
+/*=====================================================================*/
+/* Binding Directory: FCOUNTRY                                             */
+/* Description: Country service program exports                            */
+/* Author: Demo Team                                                       */
+/* Date: 2024-01-15                                                        */
+/*=====================================================================*/
+
+STRPGMEXP PGMLVL(*CURRENT)
+  EXPORT SYMBOL(GetCountryName)
+  EXPORT SYMBOL(GetCountryIso3)
+  EXPORT SYMBOL(ExistCountry)
+ENDPGMEXP

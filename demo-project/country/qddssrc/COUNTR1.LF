@@ -1,0 +1,8 @@
+     A*=====================================================================
+     A* Logical File: COUNTR1
+     A* Description: Country file by name
+     A* Author: Demo Team
+     A* Date: 2024-01-15
+     A*=====================================================================
+     A          R FCOUN                    PFILE(COUNTRY)
+     A          K COUNTR

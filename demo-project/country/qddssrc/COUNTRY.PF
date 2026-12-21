@@ -1,0 +1,14 @@
+     A*=====================================================================
+     A* Physical File: COUNTRY
+     A* Description: Country reference file
+     A* Author: Demo Team
+     A* Date: 2024-01-15
+     A*=====================================================================
+     A          R FCOUN                    TEXT('Country record')
+     A            COID           2A         COLHDG('CO' 'ID')
+     A                                      TEXT('Country Code')
+     A            COUNTR        30A         COLHDG('COUNTRY' 'NAME')
+     A                                      TEXT('Country Name')
+     A            COISO          3A         COLHDG('ISO')
+     A                                      TEXT('ISO-3 Country Code')
+     A          K COID
